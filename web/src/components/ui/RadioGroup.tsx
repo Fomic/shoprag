@@ -1,0 +1,4 @@
+export type RadioOption = { value: string; label: string; description?: string };
+export function RadioGroup({ name, value, onChange, options, legend }: { name: string; value: string; onChange: (value: string) => void; options: RadioOption[]; legend: string }) {
+  return <fieldset className="grid gap-2"><legend className="ui-field-label mb-2">{legend}</legend>{options.map((option) => <label key={option.value} className="flex min-h-11 cursor-pointer items-start gap-3 rounded-control border border-border-soft p-3"><input className="mt-1 accent-brand" type="radio" name={name} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} /><span className="grid gap-1"><span className="text-sm font-semibold text-text">{option.label}</span>{option.description && <span className="text-xs text-muted">{option.description}</span>}</span></label>)}</fieldset>;
+}
